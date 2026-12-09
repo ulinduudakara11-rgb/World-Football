@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FootballGeneration.com – World Cup, Ballon d’Or, Champions League & La Liga Winners</title>
+<meta name="claude:search" content="FootballGeneration is a football history reference site. Browse every FIFA World Cup winner 1930–2026, Ballon d’Or winner 1961–2026, European Cup/Champions League winner 1955–56 to 2025–26 and La Liga champion 1928–29 to 2025–26, with search, sort and all-time leaderboards. Similar to a football almanac or stats archive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7f4;--card:#fff;--tx:#14201a;--mu:#5d6b63;--ac:#0f8a4b;--ac2:#f2b705;--bd:#dfe6e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--card:#16211b;--tx:#e8f0ea;--mu:#93a499;--ac:#2fd07a;--bd:#26362d}}
+:root[data-theme="dark"]{--bg:#0d1511;--card:#16211b;--tx:#e8f0ea;--mu:#93a499;--ac:#2fd07a;--bd:#26362d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0a3d24,#0f8a4b);color:#fff;padding:20px 16px 0}
+.w{max-width:1000px;margin:auto}.logo{font-size:1.4rem;font-weight:800}.logo b{color:var(--ac2)}
+header p{margin:6px 0 16px;opacity:.9}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{padding:10px 16px;color:#d6f0e0;text-decoration:none;border-radius:10px 10px 0 0;white-space:nowrap;font-weight:600}
+nav a.on{background:var(--bg);color:var(--tx)}
+main{padding:20px 16px 40px}h1{margin:0 0 4px;font-size:1.7rem}.sub{color:var(--mu);margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}.st small{color:var(--mu);display:block}.st b{font-size:1.1rem;color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:18px}.card h2{margin:0 0 10px;font-size:1.1rem}
+.bar{display:grid;grid-template-columns:130px 1fr 28px;gap:8px;align-items:center;margin:5px 0;font-size:.92rem}
+.bar i{display:block;height:12px;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:6px}.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;gap:8px;margin-bottom:10px}input,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}input{flex:1;min-width:0}button{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:360px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.8rem;text-transform:uppercase}
+tr:last-child td{border:0}td:first-child{font-weight:700;color:var(--ac);white-space:nowrap}td:nth-child(2){font-weight:600}.none td{color:var(--mu);font-style:italic}
+footer{text-align:center;color:var(--mu);padding:24px 16px;border-top:1px solid var(--bd);font-size:.9rem}
+</style></head><body>
+<header><div class="w"><div class="logo">⚽ Football<b>Generation</b>.com</div><p>The complete history of football’s biggest prizes.</p>
+<nav id="nav"><a href="#worldcup">World Cup</a><a href="#ballondor">Ballon d’Or</a><a href="#ucl">Champions League</a><a href="#laliga">La Liga</a></nav></div></header>
+<main class="w" id="app"></main>
+<footer>© FootballGeneration.com · Football history, 1929 – 2026<br>2026 results as of December 2026.</footer>
+<script>
+const L={B:'Barcelona',R:'Real Madrid',A:'Atlético Madrid',H:'Athletic Club',V:'Valencia',T:'Real Betis',S:'Sevilla',Q:'Real Sociedad',D:'Deportivo La Coruña'};
+const U={R:'Real Madrid',B:'Benfica',M:'AC Milan',I:'Inter Milan',C:'Celtic',U:'Manchester United',F:'Feyenoord',A:'Ajax',Y:'Bayern Munich',L:'Liverpool',N:'Nottingham Forest',V:'Aston Villa',H:'Hamburg',J:'Juventus',S:'Steaua Bucharest',P:'Porto',E:'PSV',Z:'Red Star Belgrade',X:'Barcelona',O:'Marseille',D:'Borussia Dortmund',K:'Chelsea',T:'Manchester City',G:'Paris Saint-Germain'};
+const ll="BHHRRHTH---AAVHVBSVBBAABBRRHRRBBRRRRRARRRAVRABRRARRRQQHHBRRRRRBBBBRARBBDRVRVBBRRBBBRBABBRBBRARBRBB";
+const lg=[...ll].map((c,i)=>{const y=1929+i,s=`${y-1}–${String(y).slice(2)}`;return c=='-'?[s,'—','Not held (Spanish Civil War)']:[s,L[c],'']});
+const uu="RRRRRBBMIIRCUMFAAAYYYLLNNLVHLJSPEMMZXOMAJDRURYRMPLXMUXIXKYRXRRRLYKRTRGG";
+const uc=[...uu].map((c,i)=>{const y=1956+i;return [`${y-1}–${String(y).slice(2)}`,U[c]]});
+const bd="1961|Omar Sívori|Juventus;1962|Josef Masopust|Dukla Prague;1963|Lev Yashin|Dynamo Moscow;1964|Denis Law|Manchester United;1965|Eusébio|Benfica;1966|Bobby Charlton|Manchester United;1967|Flórián Albert|Ferencváros;1968|George Best|Manchester United;1969|Gianni Rivera|AC Milan;1970|Gerd Müller|Bayern Munich;1971|Johan Cruyff|Ajax;1972|Franz Beckenbauer|Bayern Munich;1973|Johan Cruyff|Barcelona;1974|Johan Cruyff|Barcelona;1975|Oleg Blokhin|Dynamo Kyiv;1976|Franz Beckenbauer|Bayern Munich;1977|Allan Simonsen|Bor. Mönchengladbach;1978|Kevin Keegan|Hamburg;1979|Kevin Keegan|Hamburg;1980|Karl-Heinz Rummenigge|Bayern Munich;1981|Karl-Heinz Rummenigge|Bayern Munich;1982|Paolo Rossi|Juventus;1983|Michel Platini|Juventus;1984|Michel Platini|Juventus;1985|Michel Platini|Juventus;1986|Igor Belanov|Dynamo Kyiv;1987|Ruud Gullit|AC Milan;1988|Marco van Basten|AC Milan;1989|Marco van Basten|AC Milan;1990|Lothar Matthäus|Inter Milan;1991|Jean-Pierre Papin|Marseille;1992|Marco van Basten|AC Milan;1993|Roberto Baggio|Juventus;1994|Hristo Stoichkov|Barcelona;1995|George Weah|AC Milan;1996|Matthias Sammer|Borussia Dortmund;1997|Ronaldo|Inter Milan;1998|Zinedine Zidane|Juventus;1999|Rivaldo|Barcelona;2000|Luís Figo|Real Madrid;2001|Michael Owen|Liverpool;2002|Ronaldo|Real Madrid;2003|Pavel Nedvěd|Juventus;2004|Andriy Shevchenko|AC Milan;2005|Ronaldinho|Barcelona;2006|Fabio Cannavaro|Real Madrid;2007|Kaká|AC Milan;2008|Cristiano Ronaldo|Manchester United;2009|Lionel Messi|Barcelona;2010|Lionel Messi|Barcelona;2011|Lionel Messi|Barcelona;2012|Lionel Messi|Barcelona;2013|Cristiano Ronaldo|Real Madrid;2014|Cristiano Ronaldo|Real Madrid;2015|Lionel Messi|Barcelona;2016|Cristiano Ronaldo|Real Madrid;2017|Cristiano Ronaldo|Real Madrid;2018|Luka Modrić|Real Madrid;2019|Lionel Messi|Barcelona;2020|—|Not awarded (COVID-19);2021|Lionel Messi|Paris Saint-Germain;2022|Karim Benzema|Real Madrid;2023|Lionel Messi|Inter Miami;2024|Rodri|Manchester City;2025|Ousmane Dembélé|Paris Saint-Germain;2026|Harry Kane|Bayern Munich";
+const wc="1930|Uruguay|Argentina|Uruguay|4–2;1934|Italy|Czechoslovakia|Italy|2–1 (aet);1938|Italy|Hungary|France|4–2;1950|Uruguay|Brazil|Brazil|2–1 (final round);1954|West Germany|Hungary|Switzerland|3–2;1958|Brazil|Sweden|Sweden|5–2;1962|Brazil|Czechoslovakia|Chile|3–1;1966|England|West Germany|England|4–2 (aet);1970|Brazil|Italy|Mexico|4–1;1974|West Germany|Netherlands|West Germany|2–1;1978|Argentina|Netherlands|Argentina|3–1 (aet);1982|Italy|West Germany|Spain|3–1;1986|Argentina|West Germany|Mexico|3–2;1990|West Germany|Argentina|Italy|1–0;1994|Brazil|Italy|USA|0–0 (3–2 pens);1998|France|Brazil|France|3–0;2002|Brazil|Germany|South Korea / Japan|2–0;2006|Italy|France|Germany|1–1 (5–3 pens);2010|Spain|Netherlands|South Africa|1–0 (aet);2014|Germany|Argentina|Brazil|1–0 (aet);2018|France|Croatia|Russia|4–2;2022|Argentina|France|Qatar|3–3 (4–2 pens);2026|Spain|Argentina|USA / Canada / Mexico|1–0 (aet)";
+const P=s=>s.split(';').map(r=>r.split('|'));
+const D={
+worldcup:{t:'FIFA World Cup Winners',r:'1930 – 2026',n:'titles',c:['Year','Champion','Runner-up','Host','Final'],rows:P(wc),s:'Held every four years; no tournaments in 1942 and 1946. Spain won the 2026 edition in the USA, Canada and Mexico.'},
+ballondor:{t:'Ballon d’Or Winners',r:'1961 – 2026',n:'awards',c:['Year','Player','Club'],rows:P(bd),s:'Awarded by France Football. Not awarded in 2020. Harry Kane won the 2026 award.'},
+ucl:{t:'Champions League Winners',r:'1955–56 – 2025–26',n:'titles',c:['Season','Champion'],rows:uc,s:'European Cup until 1991–92, then the UEFA Champions League. PSG won back-to-back titles in 2025 and 2026.'},
+laliga:{t:'La Liga Champions',r:'1928–29 – 2025–26',n:'titles',c:['Season','Champion','Note'],rows:lg,s:'Spain’s top flight. Atlético’s early titles (as Atlético Aviación) count as Atlético Madrid. Barcelona won 2025–26.'}
+};
+const app=document.getElementById('app');let asc=false,q='';
+function show(){
+ const k=D[location.hash.slice(1)]?location.hash.slice(1):'worldcup',d=D[k];
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+k));
+ const cnt={};d.rows.forEach(r=>{if(r[1]!='—')cnt[r[1]]=(cnt[r[1]]||0)+1});
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=top[0][1],last=d.rows[d.rows.length-1];
+ app.innerHTML=`<h1>${d.t}</h1><p class="sub">${d.r} · ${d.s}</p>
+ <div class="stats"><div class="st"><small>Latest winner</small><b>${last[1]}</b></div><div class="st"><small>Most ${d.n}</small><b>${top[0][0]} (${mx})</b></div><div class="st"><small>Different winners</small><b>${top.length}</b></div><div class="st"><small>Editions listed</small><b>${d.rows.length}</b></div></div>
+ <div class="card"><h2>All-time leaderboard</h2>${top.slice(0,8).map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('')}</div>
+ <div class="tools"><input id="q" placeholder="Search year or name…" value="${q}"><button id="so">${asc?'Oldest first':'Newest first'}</button></div>
+ <div class="tw"><table><thead><tr>${d.c.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table></div>`;
+ const draw=()=>{let r=d.rows.filter(x=>x.join(' ').toLowerCase().includes(q.toLowerCase()));if(!asc)r=[...r].reverse();
+  document.getElementById('tb').innerHTML=r.map(x=>`<tr class="${x[1]=='—'?'none':''}">${d.c.map((_,i)=>`<td>${x[i]??''}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="9">No results.</td></tr>'};
+ draw();
+ document.getElementById('q').oninput=e=>{q=e.target.value;draw()};
+ document.getElementById('so').onclick=e=>{asc=!asc;e.target.textContent=asc?'Oldest first':'Newest first';draw()};
+ document.title=d.t+' | FootballGeneration.com';
+}
+addEventListener('hashchange',()=>{q='';show()});show();
+</script></body></html>
